@@ -25,3 +25,10 @@ The application allows users to work in focused intervals, take scheduled breaks
 - CSS3
 - JavaScript
 - Browser LocalStorage
+
+## 💻 HOW TO RUN LOCALLY
+
+1. **Clone this repository:**
+
+   ```bash
+   git clone https://github.com/Avantrika/Pomodoro-Timer.git
