@@ -40,3 +40,11 @@ The application allows users to work in focused intervals, take scheduled breaks
 3. **Deadline Management:** Set deadlines and receive notifications.
 4. **Productivity Tracking:** Monitor completed sessions and focus time.
 5. **Settings:** Customize timer durations and preferences.
+
+## 📁 PROJECT STRUCTURE
+
+```text
+Pomodoro-Timer/
+│
+├── index.html       # Main application (HTML, CSS and JavaScript)
+└── README.md        # Project documentation
