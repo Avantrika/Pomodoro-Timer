@@ -5,16 +5,16 @@
 Pomodoro Timer is a productivity web application designed to help users improve focus, manage study sessions, and organize daily tasks using the Pomodoro Technique.
 The application allows users to work in focused intervals, take scheduled breaks, manage tasks and goals, and track their productivity.
 
-🌟 Core Features
+## 🌟 CORE FEATURES
 
-Pomodoro Timer: Focus, short break, and long break sessions.
-Custom Timer Settings: Adjust focus and break durations.
-Automatic Break System: Automatically switch between focus and break sessions.
-Task Management: Add, manage, complete, and delete tasks.
-Goals & Deadlines: Set task titles, descriptions, dates, and times.
-Deadline Notifications: Get notified when task deadlines are reached.
-Session Tracking: Track completed focus sessions and total focus minutes.
-Audio Notifications: Sound alerts when timer sessions end.
-Voice Notifications: Spoken announcements for timer events.
-Snooze Feature: Delay notifications when needed.
-Local Storage: Save timer settings and tasks in the browser.
+- **Pomodoro Timer:** Focus, short break, and long break sessions.
+- **Custom Timer Settings:** Adjust focus and break durations.
+- **Automatic Break System:** Automatically switch between focus and break sessions.
+- **Task Management:** Add, manage, complete, and delete tasks.
+- **Goals & Deadlines:** Set task titles, descriptions, dates, and times.
+- **Deadline Notifications:** Get notified when task deadlines are reached.
+- **Session Tracking:** Track completed focus sessions and total focus minutes.
+- **Audio Notifications:** Sound alerts when timer sessions end.
+- **Voice Notifications:** Spoken announcements for timer events.
+- **Snooze Feature:** Delay notifications when needed.
+- **Local Storage:** Save timer settings and tasks in the browser.
