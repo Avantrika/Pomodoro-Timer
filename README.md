@@ -32,3 +32,11 @@ The application allows users to work in focused intervals, take scheduled breaks
 
    ```bash
    git clone https://github.com/Avantrika/Pomodoro-Timer.git
+
+## 📌 MAIN MODULES
+
+1. **Timer:** Manage focus sessions and breaks.
+2. **Tasks & Goals:** Add and organize daily tasks.
+3. **Deadline Management:** Set deadlines and receive notifications.
+4. **Productivity Tracking:** Monitor completed sessions and focus time.
+5. **Settings:** Customize timer durations and preferences.
