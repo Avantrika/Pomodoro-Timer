@@ -1,5 +1,3 @@
-```html
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -301,6 +299,87 @@ svg{
         margin:-10px auto;
     }
 }
+
+/* Main page navigation */
+.page-nav{
+    display:flex;
+    gap:8px;
+    padding:6px;
+    margin:0 0 22px;
+    background:#0d0d0d;
+    border:1px solid #222;
+    border-radius:15px;
+}
+.page-nav button{
+    flex:1;
+    padding:12px 8px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:#888;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+}
+.page-nav button.active{background:#29213b;color:#eadfff;}
+.page-view{width:100%;}
+.task-section{
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+    text-align:left;
+}
+.task-page-heading{margin-bottom:18px;text-align:left;}
+.task-page-heading h2{font-size:1.35rem;letter-spacing:1px;margin-bottom:6px;color:#eee;}
+.task-page-heading p{font-size:12px;color:#888;line-height:1.5;}
+
+/* ------------------------------
+   TASK & DEADLINE MANAGER
+------------------------------ */
+.task-section{
+    margin-top:28px;
+    padding-top:22px;
+    border-top:1px solid #222;
+    text-align:left;
+}
+.task-section h2{font-size:1.2rem;margin-bottom:6px;color:#eee;}
+.task-subtitle{font-size:12px;color:#888;margin-bottom:16px;}
+.task-form{background:#111;border:1px solid #333;border-radius:16px;padding:15px;}
+.task-form input,.task-form textarea{
+    width:100%;padding:11px;margin:6px 0 10px;background:#222;
+    border:1px solid #444;border-radius:9px;color:white;outline:none;
+}
+.task-form textarea{resize:vertical;min-height:65px;font-family:inherit;}
+.task-date-row{display:flex;gap:10px;}
+.task-date-row input{min-width:0;flex:1;}
+.task-add-btn,.notify-btn{
+    width:100%;padding:11px;border:0;border-radius:10px;cursor:pointer;
+    font-weight:bold;margin-top:5px;
+}
+.task-add-btn{background:white;color:#111;}
+.notify-btn{background:#29213b;color:#e4d6ff;border:1px solid #59427b;margin-top:10px;}
+.notification-status{font-size:11px;color:#999;margin-top:8px;line-height:1.5;}
+.task-list{display:flex;flex-direction:column;gap:10px;margin-top:15px;}
+.task-item{background:#151515;border:1px solid #333;border-left:4px solid #777;border-radius:12px;padding:12px;}
+.task-item.overdue{border-left-color:#ff5252;}
+.task-item.completed{border-left-color:#55c987;opacity:.75;}
+.task-item h3{font-size:14px;color:#eee;overflow-wrap:anywhere;}
+.task-description{font-size:12px;color:#999;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.task-deadline{font-size:11px;color:#aaa;margin-top:8px;}
+.task-status{display:inline-block;font-size:10px;margin-top:8px;padding:4px 8px;border-radius:20px;background:#292929;color:#ddd;}
+.task-item.overdue .task-status{background:#4a2020;color:#ffaaaa;}
+.task-item.completed .task-status{background:#173b2b;color:#9ce6bd;}
+.task-actions{display:flex;gap:8px;margin-top:10px;}
+.task-actions button{border:0;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer;}
+.complete-task{background:#e9fff2;color:#145b32;}
+.delete-task{background:#382020;color:#ffb4b4;}
+.empty-tasks{text-align:center;color:#777;font-size:12px;padding:15px 5px;}
+@media(max-width:450px){.task-date-row{flex-direction:column;gap:0;}}
+.task-section{margin-top:0;padding-top:0;border-top:0;text-align:left;}
+.task-page-heading{margin-bottom:18px;text-align:left;}
+.task-page-heading h2{font-size:1.35rem;letter-spacing:1px;margin-bottom:6px;color:#eee;}
+.task-page-heading p{font-size:12px;color:#888;line-height:1.5;}
+
 </style>
 </head>
 
@@ -310,6 +389,12 @@ svg{
 
 <h1>POMODORO</h1>
 
+<div class="page-nav" role="tablist" aria-label="Main pages">
+    <button type="button" class="active" id="timerPageTab" role="tab" aria-selected="true">⏱ Timer</button>
+    <button type="button" id="tasksPageTab" role="tab" aria-selected="false">✓ Tasks &amp; Goals</button>
+</div>
+
+<div class="page-view" id="timerPage">
 <button class="settings-btn" id="settingsBtn">
     ⚙ Timer Settings
 </button>
@@ -440,6 +525,7 @@ svg{
 </button>
 
 
+
 <!-- STATISTICS -->
 
 <div class="stats">
@@ -456,6 +542,35 @@ svg{
 
 </div>
 
+</div><!-- /timerPage -->
+
+<!-- TASKS & GOALS PAGE -->
+<div class="page-view" id="tasksPage" style="display:none;">
+<div class="task-section">
+    <div class="task-page-heading">
+        <h2>My Tasks &amp; Goals</h2>
+        <p>Write down your tasks, set a deadline, and get notified when it is time to complete them.</p>
+    </div>
+
+    <div class="task-form">
+        <input type="text" id="taskTitle" placeholder="Task title (e.g. Complete MongoDB notes)" maxlength="100">
+        <textarea id="taskDescription" placeholder="Description (optional)"></textarea>
+        <div class="task-date-row">
+            <input type="date" id="taskDate" aria-label="Task deadline date">
+            <input type="time" id="taskTime" aria-label="Task deadline time">
+        </div>
+        <button class="task-add-btn" id="addTaskBtn">+ Add Task</button>
+        <button class="notify-btn" id="enableNotificationsBtn">Enable Browser Notifications</button>
+        <p class="notification-status" id="notificationStatus">Allow notifications to receive a browser alert when a deadline arrives.</p>
+    </div>
+
+    <div class="task-list" id="taskList">
+        <p class="empty-tasks">No tasks added yet.</p>
+    </div>
+</div>
+
+
+</div><!-- /tasksPage -->
 </div>
 
 
@@ -1207,9 +1322,253 @@ document.getElementById("longTab")
 
 
 // ------------------------------
-// INITIALIZE
+
+// ------------------------------
+// MAIN PAGE NAVIGATION
+// ------------------------------
+const timerPageTab = document.getElementById("timerPageTab");
+const tasksPageTab = document.getElementById("tasksPageTab");
+const timerPage = document.getElementById("timerPage");
+const tasksPage = document.getElementById("tasksPage");
+
+function showMainPage(page) {
+    const showTimer = page === "timer";
+    timerPage.style.display = showTimer ? "block" : "none";
+    tasksPage.style.display = showTimer ? "none" : "block";
+    timerPageTab.classList.toggle("active", showTimer);
+    tasksPageTab.classList.toggle("active", !showTimer);
+    timerPageTab.setAttribute("aria-selected", String(showTimer));
+    tasksPageTab.setAttribute("aria-selected", String(!showTimer));
+}
+
+timerPageTab.addEventListener("click", () => showMainPage("timer"));
+tasksPageTab.addEventListener("click", () => showMainPage("tasks"));
+
+// ------------------------------
+// TASK & DEADLINE MANAGER
 // ------------------------------
 
+let tasks = [];
+try {
+    tasks = JSON.parse(localStorage.getItem("pomodoroTasks") || "[]");
+    if (!Array.isArray(tasks)) tasks = [];
+} catch (error) {
+    tasks = [];
+}
+
+const taskTitleInput = document.getElementById("taskTitle");
+const taskDescriptionInput = document.getElementById("taskDescription");
+const taskDateInput = document.getElementById("taskDate");
+const taskTimeInput = document.getElementById("taskTime");
+const taskList = document.getElementById("taskList");
+const notificationStatus = document.getElementById("notificationStatus");
+const enableNotificationsBtn = document.getElementById("enableNotificationsBtn");
+
+function saveTasks() {
+    localStorage.setItem("pomodoroTasks", JSON.stringify(tasks));
+}
+
+function getTaskStatus(task) {
+    if (task.completed) return "Completed";
+    return Date.now() >= new Date(task.deadline).getTime() ? "Deadline reached" : "Upcoming";
+}
+
+function renderTasks() {
+    taskList.replaceChildren();
+
+    if (tasks.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-tasks";
+        empty.textContent = "No tasks added yet. Your tasks will appear here.";
+        taskList.appendChild(empty);
+        return;
+    }
+
+    const sortedTasks = [...tasks].sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        return new Date(a.deadline) - new Date(b.deadline);
+    });
+
+    sortedTasks.forEach(task => {
+        const status = getTaskStatus(task);
+        const item = document.createElement("div");
+        item.className = "task-item" + (status === "Deadline reached" ? " overdue" : "") + (task.completed ? " completed" : "");
+
+        const title = document.createElement("h3");
+        title.textContent = task.title;
+        item.appendChild(title);
+
+        if (task.description) {
+            const description = document.createElement("p");
+            description.className = "task-description";
+            description.textContent = task.description;
+            item.appendChild(description);
+        }
+
+        const deadline = document.createElement("p");
+        deadline.className = "task-deadline";
+        deadline.textContent = "Due: " + new Date(task.deadline).toLocaleString();
+        item.appendChild(deadline);
+
+        const statusLabel = document.createElement("span");
+        statusLabel.className = "task-status";
+        statusLabel.textContent = status;
+        item.appendChild(statusLabel);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        if (!task.completed) {
+            const completeButton = document.createElement("button");
+            completeButton.className = "complete-task";
+            completeButton.textContent = "Mark Completed";
+            completeButton.addEventListener("click", () => {
+                const selectedTask = tasks.find(t => t.id === task.id);
+                if (selectedTask) {
+                    selectedTask.completed = true;
+                    saveTasks();
+                    renderTasks();
+                }
+            });
+            actions.appendChild(completeButton);
+        }
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-task";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveTasks();
+            renderTasks();
+        });
+        actions.appendChild(deleteButton);
+        item.appendChild(actions);
+        taskList.appendChild(item);
+    });
+}
+
+function updateNotificationStatus() {
+    if (!("Notification" in window)) {
+        notificationStatus.textContent = "This browser does not support desktop notifications. Overdue tasks will still be highlighted here.";
+        enableNotificationsBtn.disabled = true;
+        return;
+    }
+    if (Notification.permission === "granted") {
+        notificationStatus.textContent = "Browser notifications are enabled. Keep this page open to receive deadline alerts.";
+        enableNotificationsBtn.textContent = "Browser Notifications Enabled";
+    } else if (Notification.permission === "denied") {
+        notificationStatus.textContent = "Notifications are blocked. Allow them for this site in your browser's site settings.";
+    } else {
+        notificationStatus.textContent = "Allow notifications to receive a browser alert when a deadline arrives.";
+    }
+}
+
+async function enableTaskNotifications() {
+    if (!("Notification" in window)) {
+        updateNotificationStatus();
+        return;
+    }
+    try {
+        const permission = await Notification.requestPermission();
+        updateNotificationStatus();
+        if (permission === "granted") {
+            new Notification("Pomodoro Timer", { body: "Task deadline notifications are enabled!" });
+        }
+    } catch (error) {
+        notificationStatus.textContent = "Could not enable notifications in this browser.";
+    }
+}
+
+document.getElementById("addTaskBtn").addEventListener("click", () => {
+    const title = taskTitleInput.value.trim();
+    const description = taskDescriptionInput.value.trim();
+    const date = taskDateInput.value;
+    const time = taskTimeInput.value;
+
+    if (!title || !date || !time) {
+        alert("Please enter a task title, deadline date and deadline time.");
+        return;
+    }
+
+    // The browser interprets this date/time in the user's local time zone.
+    const deadlineDate = new Date(date + "T" + time);
+    if (Number.isNaN(deadlineDate.getTime())) {
+        alert("Please enter a valid deadline.");
+        return;
+    }
+
+    tasks.push({
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(),
+        title,
+        description,
+        deadline: deadlineDate.toISOString(),
+        completed: false,
+        notified: false
+    });
+
+    saveTasks();
+    renderTasks();
+    taskTitleInput.value = "";
+    taskDescriptionInput.value = "";
+    taskDateInput.value = "";
+    taskTimeInput.value = "";
+    checkTaskDeadlines();
+});
+
+enableNotificationsBtn.addEventListener("click", enableTaskNotifications);
+
+function checkTaskDeadlines() {
+    let changed = false;
+    const now = Date.now();
+
+    tasks.forEach(task => {
+        if (!task.completed && !task.notified && now >= new Date(task.deadline).getTime()) {
+            task.notified = true;
+            changed = true;
+
+            if ("Notification" in window && Notification.permission === "granted") {
+                try {
+                    const notice = new Notification("Task deadline reached!", {
+                        body: task.title + " — please complete your task.",
+                        tag: "pomodoro-task-" + task.id
+                    });
+                    notice.onclick = () => {
+                        window.focus();
+                        notice.close();
+                    };
+                } catch (error) {
+                    console.log("Could not show browser notification.", error);
+                }
+            }
+
+            // Short in-page/audio reminder even if browser notifications are unavailable.
+            if (audioContext) {
+                try {
+                    const oscillator = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    oscillator.connect(gain);
+                    gain.connect(audioContext.destination);
+                    oscillator.frequency.value = 660;
+                    gain.gain.setValueAtTime(0.18, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.7);
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.7);
+                } catch (error) {
+                    // The visual overdue status still works if audio is unavailable.
+                }
+            }
+        }
+    });
+
+    if (changed) saveTasks();
+    renderTasks();
+}
+
+renderTasks();
+updateNotificationStatus();
+checkTaskDeadlines();
+
+setInterval(checkTaskDeadlines, 1000);
 loadSettings();
 
 setMode("focus");
