@@ -18,3 +18,10 @@ The application allows users to work in focused intervals, take scheduled breaks
 - **Voice Notifications:** Spoken announcements for timer events.
 - **Snooze Feature:** Delay notifications when needed.
 - **Local Storage:** Save timer settings and tasks in the browser.
+
+## 🛠️ TECHNOLOGIES USED
+
+- HTML5
+- CSS3
+- JavaScript
+- Browser LocalStorage
