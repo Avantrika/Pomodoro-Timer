@@ -48,14 +48,3 @@ Pomodoro-Timer/
 │
 ├── index.html       # Main application (HTML, CSS and JavaScript)
 └── README.md        # Project documentation
-
-## ☁️ DEPLOYMENT
-
-The project can be hosted using GitHub Pages.
-
-1. Open the repository on GitHub.
-2. Go to **Settings**.
-3. Select **Pages**.
-4. Under Build and deployment, select **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)` folder.
-6. Click **Save**.
